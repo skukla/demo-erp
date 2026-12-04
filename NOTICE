@@ -2,5 +2,4 @@ demo-erp
 Copyright 2026 Steve Kukla
 
 Portions of lib/http.js (web-action request parsing and response envelopes) are adapted from
-agilent-erp-mock by Nishant Kapoor (repository jogosset/agilent-erp-mock), which declares the
-Apache License, Version 2.0 in its package.json.
+a colleague's ERP mock app, which declares the Apache License, Version 2.0 in its package.json.

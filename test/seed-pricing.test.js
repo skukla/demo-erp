@@ -81,7 +81,7 @@ test('a contract for a group that was not seeded is refused', async () => {
 })
 
 /*
- * The seed on top of data it seeded before (2026-10-30, found live on Justrite: price lists grew
+ * The seed on top of data it seeded before (2026-10-30, found live on Tailspin: price lists grew
  * 6 to 9 after a store wipe refilled the ERP). Demo Builder's fill now runs over an ERP that keeps
  * its other demos' records, so the seed is idempotent per price group: the list it seeded
  * (`source: 'seed'`) is updated in place, and a list made by hand is never touched.

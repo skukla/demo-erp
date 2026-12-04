@@ -24,7 +24,7 @@ test('an ERP told no id starts with the default look', () => {
 
 test('a named ERP takes a theme from its name, the same one every time', () => {
   const ids = Object.keys(THEMES)
-  for (const id of ['northwind', 'contoso', 'justrite', 'accuform', 'erp']) {
+  for (const id of ['northwind', 'contoso', 'tailspin', 'wingtip', 'erp']) {
     assert.ok(ids.includes(themeForErpId(id)), `${id} lands on a theme`)
     assert.equal(themeForErpId(id), themeForErpId(id))
   }
