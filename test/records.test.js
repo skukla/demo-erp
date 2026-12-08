@@ -126,6 +126,19 @@ test('wipe removes return orders and payments: a Reset starts with nothing retur
   assert.equal((await getSettings(cols)).salesOrganizations.length, 1, 'settings survive a wipe, the setup with them')
 })
 
+test('a wipe forgets the warehouses, and the next stock that arrives teaches them again', async () => {
+  // Whatever can be done can be undone: a test move of stock to another ERP's warehouse
+  // must not leave that warehouse belonging to this ERP for good (AB-96).
+  await importProducts(cols, [{ sku: 'A1', warehouses: [{ code: 'east', name: 'East', quantity: 1 }] }])
+  assert.deepEqual(Object.keys((await getSettings(cols)).warehouses), ['east'])
+
+  await wipe(cols)
+  assert.deepEqual((await getSettings(cols)).warehouses, {})
+
+  await importProducts(cols, [{ sku: 'A1', warehouses: [{ code: 'west', name: 'West', quantity: 2 }] }])
+  assert.deepEqual((await getSettings(cols)).warehouses, { west: { name: 'West' } })
+})
+
 test('wipe keeps the last import time', async () => {
   await importProducts(cols, [{ sku: 'A1' }])
   await stamp(cols, { lastImportAt: '2026-09-17T18:33:23.836Z' })
