@@ -181,6 +181,7 @@ test('a received return is credited by a credit memo of its lines, which names t
     CustomerReturnReference: '7',
     TotalNetAmount: 25,
     TaxAmount: 2,
+    ShippingAmount: 0,
     TotalGrossAmount: 27,
     TransactionCurrency: 'USD',
     Items: [{ SalesOrderItem: 10, Material: 'A1', Quantity: 2, CustomerLineReference: '1' }, { SalesOrderItem: 20, Material: 'B2', Quantity: 1, CustomerLineReference: '2' }]

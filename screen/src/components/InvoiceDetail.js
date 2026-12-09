@@ -148,7 +148,7 @@ export default function InvoiceDetail ({ api, number, backLabel = 'Invoices', on
               tableId='invoiceLines' label='Invoice lines' columns={lineColumns} lines={invoice.lines}
               cell={(line, key) => (MONEY_KEYS.has(key) ? money(line[key] || 0, invoice.currency) : line[key])}
             />
-            <Totals discount={discountTotal(invoice.lines)} net={invoice.net} tax={invoice.tax} total={invoice.total} currency={invoice.currency} />
+            <Totals discount={discountTotal(invoice.lines)} net={invoice.net} shipping={invoice.shipping} tax={invoice.tax} total={invoice.total} currency={invoice.currency} />
           </Card>
           <InvoiceDocuments invoice={invoice} payments={invoice.paymentDocuments} onOpen={onOpen} />
         </>
