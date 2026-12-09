@@ -105,7 +105,7 @@ export default function OrderLines ({ order, onCloseLine, busy, onOpen }) {
       {lines.length === 0 && (
         <Text marginTop='size-200'>This order has no lines.</Text>
       )}
-      <Totals discount={discount} net={order.net} tax={order.tax} total={order.total} currency={order.currency} />
+      <Totals discount={discount} net={order.net} shipping={order.shipping} tax={order.tax} total={order.total} currency={order.currency} />
     </Card>
   )
 }

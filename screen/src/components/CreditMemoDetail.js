@@ -68,7 +68,7 @@ export default function CreditMemoDetail ({ api, number, backLabel = 'Credit Mem
               lines={memo.lines.map((l) => ({ ...l, name: orderLineOf(order, l.item).name || l.sku }))}
               cell={(line, key) => (MONEY_KEYS.has(key) ? money(line[key] || 0, currency) : line[key])}
             />
-            <Totals discount={discountTotal(memo.lines)} net={memo.net} tax={memo.tax} total={memo.total} currency={currency} />
+            <Totals discount={discountTotal(memo.lines)} net={memo.net} shipping={memo.shipping} tax={memo.tax} total={memo.total} currency={currency} />
           </Card>
         </>
       )}

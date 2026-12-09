@@ -85,6 +85,7 @@ test('the credit memo raises BillingDocument.Created (credit memo) naming the cr
     CustomerReturnReference: null,
     TotalNetAmount: 40,
     TaxAmount: 3.2,
+    ShippingAmount: 0,
     TotalGrossAmount: 43.2,
     TransactionCurrency: 'USD',
     Items: [{ SalesOrderItem: 10, Material: 'A1', Quantity: 3, CustomerLineReference: '1' }, { SalesOrderItem: 20, Material: 'B2', Quantity: 2, CustomerLineReference: '2' }]

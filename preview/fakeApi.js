@@ -180,7 +180,8 @@ function seedInvoice (order, number, at) {
     status: 'open',
     lines: order.lines.map((l) => ({ item: l.item, sku: l.sku, qty: l.qty, price: l.price, discount: l.discount || 0, amount: lineNet(l) })),
     net,
-    tax: cents(order.total - net),
+    shipping: order.shipping || 0,
+    tax: cents(order.total - net - (order.shipping || 0)),
     total: order.total,
     shipments: order.shipments.filter((s) => s.status === 'posted').map((s) => s.number)
   }
@@ -189,7 +190,9 @@ function makeCreditMemo (order, lines, returnNumber, number, at) {
   const credited = lines.map((l) => ({ item: l.item, sku: l.sku, qty: l.qty, price: l.price, discount: l.discount || 0, amount: lineNet(l), customerLineReference: l.customerLineReference ?? null }))
   const net = cents(credited.reduce((sum, l) => sum + l.amount, 0))
   const tax = order.invoice.net ? cents((order.invoice.tax * net) / order.invoice.net) : 0
-  return { number, createdAt: at, orderNumber: order.number, invoiceNumber: order.invoice.number, returnNumber: returnNumber ?? null, lines: credited, net, tax, total: cents(net + tax) }
+  // A whole credit gives back the invoice's shipping; a return's credits none (contract version 25).
+  const shipping = returnNumber ? 0 : (order.invoice.shipping || 0)
+  return { number, createdAt: at, orderNumber: order.number, invoiceNumber: order.invoice.number, returnNumber: returnNumber ?? null, lines: credited, net, shipping, tax, total: cents(net + shipping + tax) }
 }
 
 /* Order 1008: shipped, invoiced, and its invoice credited in full by credit memo 9500000002.
@@ -596,7 +599,8 @@ function describe (order) {
     payments: paymentsOf(order),
     warehouses: [...warehouses.values()],
     net,
-    tax: cents(total - net),
+    shipping: order.shipping || 0,
+    tax: cents(total - net - (order.shipping || 0)),
     total,
     cancelReasons: can.cancel ? CANCEL_REASONS : [],
     closeReasons: can.close ? CLOSE_REASONS : []
