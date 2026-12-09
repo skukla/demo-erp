@@ -9,7 +9,7 @@ const { test, beforeEach } = require('node:test')
 const assert = require('node:assert/strict')
 const contract = require('../contract/erp-contract.json')
 const { memoryCollections } = require('./helpers/memory-db')
-const { createOrder, setStatus, getOrder, describeOrder } = require('../lib/orders')
+const { createOrder, setStatus, getOrder, describeOrder, findByReference } = require('../lib/orders')
 const { importProducts } = require('../lib/products')
 const { postPayment } = require('../lib/payments')
 const { creditInvoice } = require('../lib/credit-memos')
@@ -69,6 +69,26 @@ test('a shipping amount that is not a number of 0 or more is refused in words', 
   for (const shipping of [-1, 'five', true]) {
     await assert.rejects(createOrder(cols, { ...input, purchaseOrderByCustomer: `x-${shipping}`, shipping }), /shipping must be an amount of 0 or more/)
   }
+})
+
+test('shipping larger than the order total it came with is refused in words, as a 400', async () => {
+  const sent = { ...input, purchaseOrderByCustomer: 'too-much', total: 4.99, shipping: 5 }
+  await assert.rejects(createOrder(cols, sent), (error) => {
+    assert.equal(error.statusCode, 400)
+    assert.equal(error.code, 'BAD_REQUEST')
+    assert.match(error.message, /shipping \(5\) is more than the order's total \(4\.99\)/)
+    return true
+  })
+  assert.equal(await findByReference(cols, 'too-much'), null)
+})
+
+test('shipping equal to the order total is kept: an order of shipping alone', async () => {
+  const order = await createOrder(cols, { ...input, purchaseOrderByCustomer: 'all-shipping', total: 5, shipping: 5 })
+  assert.equal(order.shipping, 5)
+})
+
+test('the contract states the shipping rule', () => {
+  assert.match(contract.order.shippingNote, /more than the order's total is refused/)
 })
 
 test('the invoice shows the shipping apart from tax, and paying it in full carries the shipping back', async () => {
