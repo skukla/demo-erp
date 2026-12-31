@@ -1,0 +1,319 @@
+application:
+  web: no-static-site
+  hooks:
+    pre-app-build: node scripts/build-screen.js
+  runtimeManifest:
+    database:
+      auto-provision: true
+      region: amer
+    packages:
+      demo-erp:
+        license: Apache-2.0
+        triggers:
+          events-retry-timer:
+            feed: /whisk.system/alarms/interval
+            inputs:
+              minutes: 1
+        rules:
+          events-retry-on-timer:
+            trigger: events-retry-timer
+            action: events-retry
+        actions:
+          events-retry:
+            function: actions/events/retry.js
+            web: 'no'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: info
+              ERP_DISPLAY_NAME: $ERP_DISPLAY_NAME
+              ERP_ID: $ERP_ID
+              EVENTS_WEBHOOK_URL: $EVENTS_WEBHOOK_URL
+              EVENTS_AUTH_CLIENT_ID: $EVENTS_AUTH_CLIENT_ID
+              EVENTS_AUTH_CLIENT_SECRET: $EVENTS_AUTH_CLIENT_SECRET
+              EVENTS_AUTH_ORG_ID: $EVENTS_AUTH_ORG_ID
+              EVENTS_AUTH_SCOPES: $EVENTS_AUTH_SCOPES
+            annotations:
+              include-ims-credentials: true
+              final: true
+          health:
+            function: actions/health/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: info
+              ERP_DISPLAY_NAME: $ERP_DISPLAY_NAME
+              ERP_ID: $ERP_ID
+              EVENTS_WEBHOOK_URL: $EVENTS_WEBHOOK_URL
+              EVENTS_AUTH_CLIENT_ID: $EVENTS_AUTH_CLIENT_ID
+              EVENTS_AUTH_CLIENT_SECRET: $EVENTS_AUTH_CLIENT_SECRET
+              EVENTS_AUTH_ORG_ID: $EVENTS_AUTH_ORG_ID
+              EVENTS_AUTH_SCOPES: $EVENTS_AUTH_SCOPES
+            annotations:
+              require-adobe-auth: true
+              include-ims-credentials: true
+              final: true
+          search:
+            function: actions/search/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: info
+              ERP_DISPLAY_NAME: $ERP_DISPLAY_NAME
+              ERP_ID: $ERP_ID
+              EVENTS_WEBHOOK_URL: $EVENTS_WEBHOOK_URL
+              EVENTS_AUTH_CLIENT_ID: $EVENTS_AUTH_CLIENT_ID
+              EVENTS_AUTH_CLIENT_SECRET: $EVENTS_AUTH_CLIENT_SECRET
+              EVENTS_AUTH_ORG_ID: $EVENTS_AUTH_ORG_ID
+              EVENTS_AUTH_SCOPES: $EVENTS_AUTH_SCOPES
+            annotations:
+              require-adobe-auth: true
+              include-ims-credentials: true
+              final: true
+          settings:
+            function: actions/settings/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: info
+              ERP_DISPLAY_NAME: $ERP_DISPLAY_NAME
+              ERP_ID: $ERP_ID
+              EVENTS_WEBHOOK_URL: $EVENTS_WEBHOOK_URL
+              EVENTS_AUTH_CLIENT_ID: $EVENTS_AUTH_CLIENT_ID
+              EVENTS_AUTH_CLIENT_SECRET: $EVENTS_AUTH_CLIENT_SECRET
+              EVENTS_AUTH_ORG_ID: $EVENTS_AUTH_ORG_ID
+              EVENTS_AUTH_SCOPES: $EVENTS_AUTH_SCOPES
+            annotations:
+              require-adobe-auth: true
+              include-ims-credentials: true
+              final: true
+          admin:
+            function: actions/admin/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            limits:
+              timeout: 120000
+              memorySize: 512
+            inputs:
+              LOG_LEVEL: info
+              ERP_DISPLAY_NAME: $ERP_DISPLAY_NAME
+              ERP_ID: $ERP_ID
+              EVENTS_WEBHOOK_URL: $EVENTS_WEBHOOK_URL
+              EVENTS_AUTH_CLIENT_ID: $EVENTS_AUTH_CLIENT_ID
+              EVENTS_AUTH_CLIENT_SECRET: $EVENTS_AUTH_CLIENT_SECRET
+              EVENTS_AUTH_ORG_ID: $EVENTS_AUTH_ORG_ID
+              EVENTS_AUTH_SCOPES: $EVENTS_AUTH_SCOPES
+            annotations:
+              require-adobe-auth: true
+              include-ims-credentials: true
+              final: true
+          products:
+            function: actions/products/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: info
+              ERP_DISPLAY_NAME: $ERP_DISPLAY_NAME
+              ERP_ID: $ERP_ID
+              EVENTS_WEBHOOK_URL: $EVENTS_WEBHOOK_URL
+              EVENTS_AUTH_CLIENT_ID: $EVENTS_AUTH_CLIENT_ID
+              EVENTS_AUTH_CLIENT_SECRET: $EVENTS_AUTH_CLIENT_SECRET
+              EVENTS_AUTH_ORG_ID: $EVENTS_AUTH_ORG_ID
+              EVENTS_AUTH_SCOPES: $EVENTS_AUTH_SCOPES
+            annotations:
+              require-adobe-auth: true
+              include-ims-credentials: true
+              final: true
+          partners:
+            function: actions/partners/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: info
+              ERP_DISPLAY_NAME: $ERP_DISPLAY_NAME
+              ERP_ID: $ERP_ID
+              EVENTS_WEBHOOK_URL: $EVENTS_WEBHOOK_URL
+              EVENTS_AUTH_CLIENT_ID: $EVENTS_AUTH_CLIENT_ID
+              EVENTS_AUTH_CLIENT_SECRET: $EVENTS_AUTH_CLIENT_SECRET
+              EVENTS_AUTH_ORG_ID: $EVENTS_AUTH_ORG_ID
+              EVENTS_AUTH_SCOPES: $EVENTS_AUTH_SCOPES
+            annotations:
+              require-adobe-auth: true
+              include-ims-credentials: true
+              final: true
+          pricing:
+            function: actions/pricing/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            limits:
+              timeout: 30000
+              concurrency: 200
+            inputs:
+              LOG_LEVEL: info
+              ERP_DISPLAY_NAME: $ERP_DISPLAY_NAME
+              ERP_ID: $ERP_ID
+              EVENTS_WEBHOOK_URL: $EVENTS_WEBHOOK_URL
+              EVENTS_AUTH_CLIENT_ID: $EVENTS_AUTH_CLIENT_ID
+              EVENTS_AUTH_CLIENT_SECRET: $EVENTS_AUTH_CLIENT_SECRET
+              EVENTS_AUTH_ORG_ID: $EVENTS_AUTH_ORG_ID
+              EVENTS_AUTH_SCOPES: $EVENTS_AUTH_SCOPES
+            annotations:
+              require-adobe-auth: true
+              include-ims-credentials: true
+              final: true
+          contracts:
+            function: actions/contracts/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: info
+              ERP_DISPLAY_NAME: $ERP_DISPLAY_NAME
+              ERP_ID: $ERP_ID
+              EVENTS_WEBHOOK_URL: $EVENTS_WEBHOOK_URL
+              EVENTS_AUTH_CLIENT_ID: $EVENTS_AUTH_CLIENT_ID
+              EVENTS_AUTH_CLIENT_SECRET: $EVENTS_AUTH_CLIENT_SECRET
+              EVENTS_AUTH_ORG_ID: $EVENTS_AUTH_ORG_ID
+              EVENTS_AUTH_SCOPES: $EVENTS_AUTH_SCOPES
+            annotations:
+              require-adobe-auth: true
+              include-ims-credentials: true
+              final: true
+          orders:
+            function: actions/orders/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: info
+              ERP_DISPLAY_NAME: $ERP_DISPLAY_NAME
+              ERP_ID: $ERP_ID
+              EVENTS_WEBHOOK_URL: $EVENTS_WEBHOOK_URL
+              EVENTS_AUTH_CLIENT_ID: $EVENTS_AUTH_CLIENT_ID
+              EVENTS_AUTH_CLIENT_SECRET: $EVENTS_AUTH_CLIENT_SECRET
+              EVENTS_AUTH_ORG_ID: $EVENTS_AUTH_ORG_ID
+              EVENTS_AUTH_SCOPES: $EVENTS_AUTH_SCOPES
+            annotations:
+              require-adobe-auth: true
+              include-ims-credentials: true
+              final: true
+          shipments:
+            function: actions/shipments/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: info
+              ERP_DISPLAY_NAME: $ERP_DISPLAY_NAME
+              ERP_ID: $ERP_ID
+              EVENTS_WEBHOOK_URL: $EVENTS_WEBHOOK_URL
+              EVENTS_AUTH_CLIENT_ID: $EVENTS_AUTH_CLIENT_ID
+              EVENTS_AUTH_CLIENT_SECRET: $EVENTS_AUTH_CLIENT_SECRET
+              EVENTS_AUTH_ORG_ID: $EVENTS_AUTH_ORG_ID
+              EVENTS_AUTH_SCOPES: $EVENTS_AUTH_SCOPES
+            annotations:
+              require-adobe-auth: true
+              include-ims-credentials: true
+              final: true
+          invoices:
+            function: actions/invoices/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: info
+              ERP_DISPLAY_NAME: $ERP_DISPLAY_NAME
+              ERP_ID: $ERP_ID
+              EVENTS_WEBHOOK_URL: $EVENTS_WEBHOOK_URL
+              EVENTS_AUTH_CLIENT_ID: $EVENTS_AUTH_CLIENT_ID
+              EVENTS_AUTH_CLIENT_SECRET: $EVENTS_AUTH_CLIENT_SECRET
+              EVENTS_AUTH_ORG_ID: $EVENTS_AUTH_ORG_ID
+              EVENTS_AUTH_SCOPES: $EVENTS_AUTH_SCOPES
+            annotations:
+              require-adobe-auth: true
+              include-ims-credentials: true
+              final: true
+          returns:
+            function: actions/returns/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: info
+              ERP_DISPLAY_NAME: $ERP_DISPLAY_NAME
+              ERP_ID: $ERP_ID
+              EVENTS_WEBHOOK_URL: $EVENTS_WEBHOOK_URL
+              EVENTS_AUTH_CLIENT_ID: $EVENTS_AUTH_CLIENT_ID
+              EVENTS_AUTH_CLIENT_SECRET: $EVENTS_AUTH_CLIENT_SECRET
+              EVENTS_AUTH_ORG_ID: $EVENTS_AUTH_ORG_ID
+              EVENTS_AUTH_SCOPES: $EVENTS_AUTH_SCOPES
+            annotations:
+              require-adobe-auth: true
+              include-ims-credentials: true
+              final: true
+          credit-memos:
+            function: actions/credit-memos/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: info
+              ERP_DISPLAY_NAME: $ERP_DISPLAY_NAME
+              ERP_ID: $ERP_ID
+              EVENTS_WEBHOOK_URL: $EVENTS_WEBHOOK_URL
+              EVENTS_AUTH_CLIENT_ID: $EVENTS_AUTH_CLIENT_ID
+              EVENTS_AUTH_CLIENT_SECRET: $EVENTS_AUTH_CLIENT_SECRET
+              EVENTS_AUTH_ORG_ID: $EVENTS_AUTH_ORG_ID
+              EVENTS_AUTH_SCOPES: $EVENTS_AUTH_SCOPES
+            annotations:
+              require-adobe-auth: true
+              include-ims-credentials: true
+              final: true
+          payments:
+            function: actions/payments/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: info
+              ERP_DISPLAY_NAME: $ERP_DISPLAY_NAME
+              ERP_ID: $ERP_ID
+              EVENTS_WEBHOOK_URL: $EVENTS_WEBHOOK_URL
+              EVENTS_AUTH_CLIENT_ID: $EVENTS_AUTH_CLIENT_ID
+              EVENTS_AUTH_CLIENT_SECRET: $EVENTS_AUTH_CLIENT_SECRET
+              EVENTS_AUTH_ORG_ID: $EVENTS_AUTH_ORG_ID
+              EVENTS_AUTH_SCOPES: $EVENTS_AUTH_SCOPES
+            annotations:
+              require-adobe-auth: true
+              include-ims-credentials: true
+              final: true
+          screen:
+            function: actions/screen/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            limits:
+              timeout: 120000
+              memorySize: 512
+            inputs:
+              LOG_LEVEL: info
+              ERP_DISPLAY_NAME: $ERP_DISPLAY_NAME
+              ERP_ID: $ERP_ID
+              EVENTS_WEBHOOK_URL: $EVENTS_WEBHOOK_URL
+              EVENTS_AUTH_CLIENT_ID: $EVENTS_AUTH_CLIENT_ID
+              EVENTS_AUTH_CLIENT_SECRET: $EVENTS_AUTH_CLIENT_SECRET
+              EVENTS_AUTH_ORG_ID: $EVENTS_AUTH_ORG_ID
+              EVENTS_AUTH_SCOPES: $EVENTS_AUTH_SCOPES
+              ERP_SCREEN_KEY: $ERP_SCREEN_KEY
+            annotations:
+              require-adobe-auth: false
+              include-ims-credentials: true
+              final: true
+          events:
+            function: actions/events/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: info
+              ERP_DISPLAY_NAME: $ERP_DISPLAY_NAME
+              ERP_ID: $ERP_ID
+              EVENTS_WEBHOOK_URL: $EVENTS_WEBHOOK_URL
+              EVENTS_AUTH_CLIENT_ID: $EVENTS_AUTH_CLIENT_ID
+              EVENTS_AUTH_CLIENT_SECRET: $EVENTS_AUTH_CLIENT_SECRET
+              EVENTS_AUTH_ORG_ID: $EVENTS_AUTH_ORG_ID
+              EVENTS_AUTH_SCOPES: $EVENTS_AUTH_SCOPES
+            annotations:
+              require-adobe-auth: true
+              include-ims-credentials: true
+              final: true

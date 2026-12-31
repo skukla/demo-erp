@@ -1,0 +1,123 @@
+[class*="spectrum--light"] {
+  --spectrum-global-color-gray-50: var(--grey-0);
+  --spectrum-global-color-gray-75: var(--grey-50);
+  --spectrum-global-color-gray-100: var(--grey-50);
+  --spectrum-global-color-gray-200: var(--grey-200);
+  --spectrum-global-color-gray-300: var(--line);
+  --spectrum-global-color-gray-400: var(--grey-400);
+  --spectrum-global-color-gray-500: var(--grey-500);
+  --spectrum-global-color-gray-600: var(--grey-600);
+  --spectrum-global-color-gray-700: var(--ink-2);
+  --spectrum-global-color-gray-800: var(--grey-800);
+  --spectrum-global-color-gray-900: var(--ink);
+
+  --spectrum-alias-border-color: var(--line);
+  --spectrum-alias-border-color-light: var(--line);
+  --spectrum-alias-border-color-mid: var(--line);
+  --spectrum-alias-border-color-dark: var(--line-strong);
+  --spectrum-alias-border-color-hover: var(--line-strong);
+  --spectrum-alias-border-color-down: var(--line-strong);
+  --spectrum-alias-border-color-focus: var(--accent);
+  --spectrum-alias-input-border-color-key-focus: var(--accent);
+
+  --spectrum-accent-background-color-default: var(--accent);
+  --spectrum-accent-background-color-hover: var(--accent-hover);
+  --spectrum-accent-background-color-key-focus: var(--accent-hover);
+  --spectrum-accent-background-color-down: var(--accent-down);
+  --spectrum-accent-content-color-default: var(--accent);
+  --spectrum-accent-content-color-hover: var(--accent-hover);
+  --spectrum-accent-content-color-down: var(--accent-down);
+  --spectrum-alias-focus-ring-color: var(--accent);
+
+  --spectrum-alias-text-color: var(--ink);
+  --spectrum-alias-text-color-hover: var(--ink);
+  --spectrum-alias-text-color-down: var(--ink);
+  --spectrum-alias-text-color-selected-neutral: var(--ink);
+  --spectrum-alias-text-color-disabled: var(--grey-400);
+  --spectrum-alias-text-color-invalid: var(--bad-ink);
+  --spectrum-alias-heading-text-color: var(--ink);
+  --spectrum-alias-title-text-color: var(--ink);
+  --spectrum-alias-label-text-color: var(--ink-2);
+
+  --spectrum-alias-placeholder-text-color: var(--ink-3);
+  --spectrum-alias-placeholder-text-color-hover: var(--ink-2);
+  --spectrum-alias-placeholder-text-color-down: var(--ink-2);
+  --spectrum-alias-placeholder-text-color-selected: var(--ink-3);
+
+  --spectrum-alias-icon-color: var(--ink-2);
+  --spectrum-alias-icon-color-hover: var(--ink);
+  --spectrum-alias-icon-color-down: var(--ink);
+  --spectrum-alias-icon-color-focus: var(--ink);
+  --spectrum-alias-icon-color-selected-neutral: var(--ink);
+  --spectrum-alias-icon-color-disabled: var(--grey-400);
+
+  --spectrum-alias-toggle-color-selected: var(--accent);
+  --spectrum-alias-toggle-color-selected-hover: var(--accent-hover);
+  --spectrum-alias-toggle-color-selected-down: var(--accent-down);
+  --spectrum-alias-toggle-color-selected-key-focus: var(--accent-hover);
+  --spectrum-alias-toggle-color-hover: var(--line-strong);
+  --spectrum-alias-toggle-color-key-focus: var(--line-strong);
+
+  --spectrum-global-color-red-500: var(--bad-ink);
+  --spectrum-negative-background-color-default: var(--bad-ink);
+
+  --spectrum-neutral-background-color-default: var(--grey-800);
+  --spectrum-neutral-background-color-hover: var(--ink);
+  --spectrum-neutral-background-color-down: var(--ink);
+  --spectrum-neutral-background-color-key-focus: var(--ink);
+
+  --spectrum-global-dimension-font-size-50: var(--type-micro-size);
+  --spectrum-global-dimension-font-size-75: var(--type-label-size);
+  --spectrum-global-dimension-font-size-100: var(--type-body-size);
+  --spectrum-global-dimension-font-size-150: var(--type-section-size);
+  --spectrum-global-dimension-font-size-200: 16px;
+  --spectrum-global-dimension-font-size-300: 17px;
+  --spectrum-global-dimension-font-size-400: 19px;
+  --spectrum-global-dimension-font-size-500: var(--type-page-size);
+  --spectrum-global-dimension-font-size-600: 24px;
+  --spectrum-global-dimension-font-size-700: 26px;
+  --spectrum-alias-font-size-default: var(--type-body-size);
+}
+
+button[class*="spectrum-Button"],
+button[class*="spectrum-ActionButton"],
+button[class*="spectrum-BaseButton"] {
+  --spectrum-button-border-radius: var(--radius-control);
+  --spectrum-focus-ring-border-radius: 7px;
+}
+
+input,
+textarea,
+div[class*="spectrum-Textfield"],
+div[class*="spectrum-InputGroup"],
+button[class*="spectrum-Picker"],
+button[class*="spectrum-FieldButton"] {
+  --spectrum-textfield-border-radius: var(--radius-control);
+  --spectrum-picker-border-radius: var(--radius-control);
+}
+
+label[class*="spectrum-FieldLabel"] {
+  color: var(--ink-2);
+}
+
+[class*="spectrum-Table-bodyResizeIndicator"],
+[class*="spectrum-Table-headResizeIndicator"] {
+  background: var(--accent) !important;
+}
+
+button[class*="spectrum-Button"][data-variant="primary"][data-style],
+button[class*="spectrum-Button"][data-variant="secondary"][data-style] {
+  --spectrum-button-text-color: var(--ink);
+}
+
+button[class*="spectrum-Button"][data-variant="negative"][data-style] {
+  --spectrum-button-text-color: var(--bad-ink);
+  --spectrum-button-border-color: var(--bad-ink);
+}
+
+[class*="spectrum-Dialog"] h2,
+[class*="spectrum-Dialog"] h3 {
+  font-size: var(--type-section-size);
+  font-weight: var(--type-section-weight);
+  color: var(--ink);
+}

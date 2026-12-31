@@ -1,0 +1,113 @@
+import React, { useMemo, useState } from 'react'
+import { TableView, TableHeader, Column, TableBody, Row, Cell } from '@adobe/react-spectrum'
+import Frame from './Frame'
+import ProductDetail from './ProductDetail'
+import StockStatus from './StockStatus'
+import { useLoad } from './useLoad'
+import { useColumnWidths } from './columnWidths'
+import { GRID_COLUMNS } from './gridColumns'
+import { useGridView, GridSearch } from './GridView'
+import EditToggle from './EditToggle'
+import { saveInPlace, savingField } from './saveInPlace'
+import { NameCell, PriceCell, StockCell } from './ProductCells'
+import { kindText, withAnswer, withEdit } from './productFormat'
+
+const priceOf = (p) => (p.type === 'configurable' ? (p.priceRange ? p.priceRange.min : 0) : (p.listPrice || 0))
+
+const PRODUCT_GRID = {
+  fields: [(p) => p.sku, (p) => p.name],
+  values: {
+    sku: (p) => p.sku,
+    name: (p) => p.name,
+    kind: (p) => kindText(p),
+    unit: (p) => p.unit || '',
+    listPrice: priceOf,
+    stock: (p) => p.stock || 0,
+    available: (p) => p.available ?? p.stock ?? 0,
+    status: (p) => (p.salesStatus === 'blocked' || p.salesStatus === 'discontinued' ? Number.NEGATIVE_INFINITY : (p.available ?? p.stock ?? 0))
+  },
+  sort: { column: 'sku', direction: 'ascending' }
+}
+
+export default function Products ({ api, query = {}, onChanged, onNavigate }) {
+  const widths = useColumnWidths('products', GRID_COLUMNS.products)
+  const { rows, error, reload, updateRow } = useLoad(() => api.products(), [api])
+  const [trail, setTrail] = useState(() => (query.open ? [String(query.open)] : []))
+  const [editing, setEditing] = useState(false)
+  const listed = useMemo(
+    () => (rows || []).filter((p) => !p.parentSku).map((p) => ({ ...p, editing })),
+    [rows, editing]
+  )
+  const view = useGridView(listed, PRODUCT_GRID)
+
+  function save (sku, patch) {
+    const isRow = (row) => row.sku === sku
+    const before = rows.find(isRow)
+    return saveInPlace({
+      show: () => updateRow(isRow, (row) => ({ ...withEdit(row, patch), saving: savingField(patch) })),
+      send: () => api.patchProduct(sku, patch),
+      settle: (answer) => { updateRow(isRow, (row) => withAnswer(row, answer)); onChanged() },
+      undo: () => updateRow(isRow, () => before),
+      saved: 'Product saved'
+    })
+  }
+
+  if (trail.length > 0) {
+    const sku = trail[trail.length - 1]
+    return (
+      <ProductDetail
+        key={sku}
+        api={api}
+        sku={sku}
+        backLabel={trail.length > 1 ? 'Back' : 'Products'}
+        onBack={() => {
+          setTrail(trail.slice(0, -1))
+          if (trail.length === 1) reload()
+        }}
+        onOpen={(next) => setTrail([...trail, next])}
+        onChanged={onChanged}
+        onNavigate={onNavigate}
+      />
+    )
+  }
+
+  return (
+    <Frame title='Products' error={error} loading={!rows} actions={<EditToggle editing={editing} onChange={setEditing} />}>
+      <GridSearch placeholder='Product or description' view={view} />
+      <TableView {...widths.tableProps} {...view.tableProps}
+        aria-label='Products'
+        density='compact'
+        overflowMode='wrap'
+        marginTop='size-200'
+        UNSAFE_className='erp-rows-open'
+        selectionMode='none'
+        onAction={(key) => setTrail([String(key)])}
+      >
+        <TableHeader>
+          <Column key='sku' {...widths.columnProps('sku')} allowsSorting>Product</Column>
+          <Column key='name' {...widths.columnProps('name')} allowsSorting>Description</Column>
+          <Column key='kind' {...widths.columnProps('kind')} allowsSorting>Type</Column>
+          <Column key='unit' {...widths.columnProps('unit')} allowsSorting>Base unit</Column>
+          <Column key='listPrice' {...widths.columnProps('listPrice')} align='end' allowsSorting>List price</Column>
+          <Column key='stock' {...widths.columnProps('stock')} align='end' allowsSorting>On hand</Column>
+          <Column key='available' {...widths.columnProps('available')} align='end' allowsSorting>Available</Column>
+          <Column key='status' {...widths.columnProps('status')} allowsSorting>Status</Column>
+        </TableHeader>
+        <TableBody items={view.items}>
+          {(p) => (
+            <Row key={p.sku}>
+              <Cell><span className='erp-key'>{p.sku}</span></Cell>
+              <Cell><NameCell product={p} editing={p.editing} onSave={(patch) => save(p.sku, patch)} /></Cell>
+              <Cell>{kindText(p)}</Cell>
+              <Cell>{p.unit || 'EA'}</Cell>
+              <Cell><PriceCell product={p} editing={p.editing} onSave={(patch) => save(p.sku, patch)} /></Cell>
+              <Cell><StockCell product={p} editing={p.editing} onSave={(patch) => save(p.sku, patch)} /></Cell>
+              <Cell>{p.available ?? p.stock}</Cell>
+              <Cell><StockStatus available={p.available ?? p.stock} salesStatus={p.salesStatus} /></Cell>
+            </Row>
+          )}
+        </TableBody>
+      </TableView>
+    </Frame>
+  )
+}

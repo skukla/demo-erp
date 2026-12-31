@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.aio
+.env
+console.json
+*.log
+.DS_Store
+.parcel-cache
+.aws.tmp.creds.json
+actions/screen/assets.generated.js
+preview/dist/
